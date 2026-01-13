@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Defense Reviewer | BSAMT Laboratory Hours Study</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --accent-color: #0d6efd;
+            --accent-hover: #0b5ed7;
+            --success-color: #198754;
+            --warning-color: #fd7e14;
+            --danger-color: #dc3545;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-card: #252525;
+            --text-primary: #e9ecef;
+            --text-secondary: #adb5bd;
+            --border-color: #444;
+            --accent-color: #4dabf7;
+            --accent-hover: #74c0fc;
+            --shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        [data-theme="dark"] header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: white;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        nav a:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        /* Sections */
+        section {
+            margin: 25px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            background: var(--bg-secondary);
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s;
+        }
+
+        .section-header:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .section-header .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .section-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            padding: 25px;
+            display: none;
+        }
+
+        .section-content.show {
+            display: block;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Citations */
+        .citation {
+            background: var(--bg-secondary);
+            padding: 12px 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 15px 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Research Questions */
+        .research-questions {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .research-questions ol {
+            margin-left: 20px;
+        }
+
+        .research-questions li {
+            margin-bottom: 12px;
+        }
+
+        .research-questions ul {
+            margin-left: 25px;
+            margin-top: 8px;
+        }
+
+        /* Q&A Cards */
+        .qa-card {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .qa-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%);
+            color: white;
+        }
+
+        [data-theme="dark"] .qa-header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+
+        .qa-header:hover {
+            opacity: 0.95;
+        }
+
+        .qa-number {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 12px;
+        }
+
+        .qa-question {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .qa-body {
+            display: none;
+            padding: 20px;
+        }
+
+        .qa-body.show {
+            display: block;
+        }
+
+        .qa-section {
+            margin-bottom: 18px;
+        }
+
+        .qa-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .qa-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .label-loophole {
+            color: var(--danger-color);
+        }
+
+        .label-answer {
+            color: var(--success-color);
+        }
+
+        .label-explanation {
+            color: var(--accent-color);
+        }
+
+        .qa-text {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .loophole-box {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .answer-box {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .explanation-box {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            nav ul {
+                gap: 8px;
+            }
+
+            nav a {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            .section-header h2 {
+                font-size: 1rem;
+            }
+
+            .qa-header {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .qa-number {
+                margin-right: 0;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 6px 10px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            header, nav, .theme-toggle, .icon {
+                display: none;
+            }
+
+            .section-content, .qa-body {
+                display: block !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+            <span id="theme-icon">&#9790;</span>
+        </button>
+        <h1>Effect of Hands-On Laboratory Hours on Practical Exam Scores Among First-Year BSAMT Students at the National Aviation Academy of the Philippines - Fernando Air Base Campus</h1>
+        <p>Thesis Defense Reviewer</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#rationale">Rationale</a></li>
+            <li><a href="#sop">Statement of Problem</a></li>
+            <li><a href="#mock-defense">Mock Defense Q&A</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Rationale Section -->
+        <section id="rationale">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>Rationale</h2>
+                <span class="icon">&#9660;</span>
+            </div>
+            <div class="section-content show">
+                <p>In a study by Shana and Abulibdeh (2020), entitled "Science practical work and its impact on students' science achievement," it was found that there is a positive correlation between practical work and the academic attainment of students in science. The study emphasized that laboratory work plays an important role in science education and helps students understand the difference between observation and presentation of data. This finding supports the notion that hands-on laboratory experiences are essential for students in technical programs such as Aircraft Maintenance Technology (AMT), where practical skills are fundamental to the profession.</p>
+
+                <div class="citation">
+                    Shana, Z. J., & Abulibdeh, E. S. (2020). Science practical work and its impact on students' science achievement. <em>Journal of Technology and Science Education, 10</em>(2), 199-215. https://doi.org/10.3926/jotse.888
+                </div>
+
+                <p>Furthermore, Gericke et al. (2022) conducted a systematic review of research on laboratory work in secondary school and emphasized that laboratory work, defined as involving students in manipulating and observing real materials and objects, is regarded as essential in science education. The study noted that the lack of laboratory activities, as well as the shortage of laboratories and materials, could greatly impact science education and student learning outcomes. This is particularly relevant for aviation maintenance education, where students must develop psychomotor skills through direct engagement with aircraft systems and components.</p>
+
+                <div class="citation">
+                    Gericke, N., Hogstrom, P., & Wallin, J. (2022). A systematic review of research on laboratory work in secondary school. <em>Studies in Science Education, 59</em>(2), 245-285. https://doi.org/10.1080/03057267.2022.2090125
+                </div>
+
+                <p>In the context of aviation maintenance training, Thulasy et al. (2022) in their study "Skills Assessment Criteria for Aircraft Maintenance Technician in the Context of Industrial Revolution 4.0" highlighted that technical skills are defined as the ability to convert knowledge into practical output and that handling complicated problems requires technical experience. The study emphasized that preparation through aircraft maintenance training at educational institutions can help a person become a qualified technician. This underscores the importance of adequate hands-on laboratory hours in developing the competencies required for aircraft maintenance professionals.</p>
+
+                <div class="citation">
+                    Thulasy, T. N., Nohuddin, P. N., Nusyirwan, I. F., Rahim, N. A., Amrin, A., & Chua, S. (2022). Skills assessment criteria for aircraft maintenance technician in the context of Industrial Revolution 4.0. <em>Journal of Aerospace Technology and Management, 14</em>, e3322. https://doi.org/10.1590/jatm.v14.1286
+                </div>
+
+                <p>In the Philippine context, Ranola (2023) in the study "Aircraft Maintenance Technology (AMT) Licensure Examination Review Program for Philippine State College of Aeronautics" highlighted that students preparing for the Civil Aviation Authority of the Philippines (CAAP) licensure examination typically return to their undergraduate school to ask their technical instructors to train them for their incoming practical exam. Since most of the laboratories that can help them improve their skills are in their alma maters, they tend to forget what they have learned after they graduate. This underscores the critical importance of adequate hands-on laboratory training during the undergraduate program to ensure retention of practical skills.</p>
+
+                <div class="citation">
+                    Ranola, J. R. (2023). Aircraft Maintenance Technology (AMT) Licensure Examination Review Program for Philippine State College of Aeronautics. <em>SSRN Electronic Journal</em>. https://doi.org/10.2139/ssrn.4480652
+                </div>
+
+                <p>Moreover, a recent study by Esmail and Khan (2025) on "Addressing Competency Gaps in Aviation Maintenance Education: Lessons from the Philippine Experience" revealed that while the Aircraft Maintenance Technology (AMT) program of the Philippine State College of Aeronautics (PhilSCA) meets regulatory requirements, significant competency gaps persist among graduates, particularly in advanced diagnostics, composite materials, and avionics systems. The study recommended curriculum enhancement, standardized On-the-Job Training (OJT), and increased collaboration with Maintenance, Repair, and Overhaul (MRO) organizations to address these gaps.</p>
+
+                <div class="citation">
+                    Esmail, M. A., & Khan, R. (2025). Addressing competency gaps in aviation maintenance education: Lessons from the Philippine experience. <em>Journal of Technical Education and Training, 17</em>(2), 165-181. https://publisher.uthm.edu.my/ojs/index.php/JTET/article/view/21327
+                </div>
+
+                <p>While existing studies have examined the effectiveness of laboratory training in general education and the competency gaps in aviation maintenance education, there is a scarcity of research focusing specifically on the relationship between hands-on laboratory hours and practical exam performance among BSAMT students in the Philippine context. This study addresses this gap by investigating the effect of hands-on laboratory hours on practical exam scores among first-year BSAMT students at the National Aviation Academy of the Philippines - Fernando Air Base Campus. Specifically, this study will focus on two technical courses: Aircraft Materials Construction and Repair, and Aircraft Powerplant 2 (Turboprop and Jet Engine). The findings of this study will provide evidence-based insights that can guide the improvement of laboratory training delivery, resource allocation, and curriculum development aligned with the PhilSCA InET R&D Agenda 2021-2025 on Aviation Program Enhancement.</p>
+            </div>
+        </section>
+
+        <!-- Statement of the Problem Section -->
+        <section id="sop">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>Statement of the Problem</h2>
+                <span class="icon">&#9660;</span>
+            </div>
+            <div class="section-content show">
+                <p>This study aims to determine the effect of hands-on laboratory hours on practical exam scores among first-year BSAMT students at the National Aviation Academy of the Philippines - Fernando Air Base Campus.</p>
+
+                <div class="research-questions">
+                    <p><strong>Specifically, this study seeks to answer the following questions:</strong></p>
+                    <ol>
+                        <li>What is the number of hands-on laboratory hours completed by first-year BSAMT students in terms of:
+                            <ul>
+                                <li>1.1. Aircraft Materials Construction and Repair; and</li>
+                                <li>1.2. Aircraft Powerplant 2 (Turboprop and Jet Engine)?</li>
+                            </ul>
+                        </li>
+                        <li>What are the practical exam scores of first-year BSAMT students in terms of:
+                            <ul>
+                                <li>2.1. Aircraft Materials Construction and Repair; and</li>
+                                <li>2.2. Aircraft Powerplant 2 (Turboprop and Jet Engine)?</li>
+                            </ul>
+                        </li>
+                        <li>Is there a significant relationship between hands-on laboratory hours and practical exam scores of first-year BSAMT students in terms of:
+                            <ul>
+                                <li>3.1. Aircraft Materials Construction and Repair; and</li>
+                                <li>3.2. Aircraft Powerplant 2 (Turboprop and Jet Engine)?</li>
+                            </ul>
+                        </li>
+                        <li>What recommendations can be made to enhance hands-on laboratory training for first-year BSAMT students?</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Defense Q&A Section -->
+        <section id="mock-defense">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2>Mock Title Defense Q&A (10 Panelist Questions)</h2>
+                <span class="icon">&#9660;</span>
+            </div>
+            <div class="section-content show">
+
+                <!-- Question 1 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q1</span>
+                        <span class="qa-question">Why did you choose to focus specifically on first-year BSAMT students rather than students from other year levels?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist may argue that first-year students have limited exposure to laboratory work, making them less representative of the overall BSAMT population. They might also question whether first-year practical exams are rigorous enough to measure meaningful skill acquisition.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">First-year BSAMT students were chosen deliberately because this is the foundational stage where students are first introduced to hands-on laboratory work in aviation maintenance. The courses Aircraft Materials Construction and Repair, and Aircraft Powerplant 2 are core technical subjects that establish the psychomotor skills essential for advanced coursework. By studying first-year students, we can identify early patterns in skill development and provide timely interventions. Additionally, first-year students represent a more homogeneous group with similar baseline knowledge, reducing confounding variables from prior technical training.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer addresses the loophole by reframing the limitation as a methodological strength. It emphasizes that foundational skills matter most early in the program, and studying this group allows for early intervention strategies. The response also demonstrates understanding of research design principles by mentioning reduced confounding variables.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q2</span>
+                        <span class="qa-question">How will you ensure the validity and reliability of measuring hands-on laboratory hours?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">Self-reported laboratory hours may be inaccurate due to recall bias or social desirability. Additionally, the quality of laboratory time (active engagement vs. passive observation) may vary significantly among students, making raw hour counts an unreliable measure.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">To ensure validity and reliability, we will use multiple data sources for triangulation. Primary data will come from official laboratory attendance records maintained by course instructors, supplemented by student logbooks that require instructor signatures after each session. We will also cross-reference with the official class schedules and laboratory booking records. For reliability, we will conduct a pilot test with a small group to verify that our data collection instruments yield consistent results. The operational definition of "hands-on laboratory hours" will explicitly include only active participation time, excluding lecture components within laboratory sessions.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer demonstrates methodological rigor by proposing triangulation (multiple data sources), clear operational definitions, and pilot testing. It directly addresses concerns about self-reporting by emphasizing official records and instructor verification, showing awareness of potential measurement issues.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q3</span>
+                        <span class="qa-question">What statistical treatment will you use to determine the relationship between laboratory hours and practical exam scores?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist may challenge whether correlation is appropriate or if regression analysis would be more suitable for establishing predictive relationships. They might also question whether you've considered the assumptions required for parametric tests (normality, linearity, homoscedasticity).</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">For Research Questions 1 and 2, descriptive statistics including mean, standard deviation, and frequency distribution will be used to characterize laboratory hours and practical exam scores. For Research Question 3, we will first test the assumptions for parametric analysis using the Shapiro-Wilk test for normality. If assumptions are met, Pearson's correlation coefficient (r) will be used to determine the relationship between hands-on laboratory hours and practical exam scores. If data violates normality assumptions, Spearman's rank correlation will be employed as the non-parametric alternative. We will also conduct simple linear regression to examine the predictive value of laboratory hours on exam performance, reporting R-squared values to indicate the proportion of variance explained. The significance level will be set at alpha = 0.05.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This comprehensive answer shows statistical sophistication by addressing assumption testing, providing alternatives for different data distributions, and including regression analysis. Mentioning specific tests (Shapiro-Wilk, Pearson, Spearman) and effect size measures (R-squared) demonstrates thorough preparation.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q4</span>
+                        <span class="qa-question">How does your study differ from the existing studies you cited, particularly Shana and Abulibdeh (2020) and Gericke et al. (2022)?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist may argue that your study is merely replicating existing research in a different context without adding significant new knowledge. They might question the novelty and contribution of your study to the field.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">While the cited studies establish the general importance of laboratory work in science education, my study offers several distinct contributions. First, it specifically targets aviation maintenance technology - a highly specialized field with unique psychomotor skill requirements not addressed in general science education research. Second, unlike Shana and Abulibdeh (2020) who examined general science achievement, my study focuses on practical examination performance, which directly measures hands-on competencies. Third, Gericke et al. (2022) conducted a literature review, while my study is empirical primary research. Fourth, there is a significant gap in Philippine-based research on AMT education, and my study contributes localized data relevant to Philippine aviation training standards set by CAAP. Finally, my study quantifies the specific relationship between laboratory hours and performance, providing actionable data for curriculum planning.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer clearly articulates multiple points of differentiation, showing that the research fills a specific gap rather than simply replicating existing work. By highlighting the specialized context, outcome measure, methodology, local relevance, and practical applications, it demonstrates the unique contribution of the study.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q5</span>
+                        <span class="qa-question">What are the potential confounding variables that might affect the relationship between laboratory hours and practical exam scores?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist is testing whether you understand that correlation does not imply causation. Factors like prior mechanical experience, instructor quality, laboratory equipment availability, student motivation, and cognitive abilities could all influence exam scores independently of laboratory hours.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">Several confounding variables have been identified and will be acknowledged as limitations. These include: (1) Prior mechanical or technical experience - some students may have background in automotive or mechanical work; (2) Quality of laboratory instruction - variations in teaching effectiveness across instructors; (3) Laboratory facility and equipment quality - availability and condition of training materials; (4) Student-related factors such as motivation, study habits, cognitive aptitude, and attendance in theoretical classes; (5) Peer learning and group dynamics during laboratory sessions. While controlling all these variables is beyond the scope of this study, we will collect demographic data to identify and describe the sample characteristics. The study acknowledges that it examines correlation rather than causation, and recommendations will be made for future experimental or quasi-experimental designs that can better control for these variables.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer shows critical thinking by identifying specific confounding variables and acknowledging the study's limitations. The response demonstrates intellectual honesty by clarifying that correlation will be established rather than causation, while also suggesting future research directions - a mark of scholarly maturity.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q6</span>
+                        <span class="qa-question">Why did you choose these two specific courses - Aircraft Materials Construction and Repair, and Aircraft Powerplant 2? Are there other courses that might be more appropriate?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist may question the representativeness of these courses or suggest that other courses with different characteristics (e.g., avionics, aircraft structures) might yield different results, limiting the generalizability of your findings.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">These two courses were selected based on several criteria. First, both are core technical subjects in the first-year BSAMT curriculum with substantial laboratory components mandated by CAAP training regulations. Second, they represent two distinct but fundamental domains of aircraft maintenance: structural work (Materials Construction and Repair) and powerplant systems (Turboprop and Jet Engine). This allows us to examine whether the relationship between laboratory hours and performance holds across different skill domains. Third, both courses have standardized practical examinations with established rubrics, ensuring comparable assessment across students. Fourth, consultation with program faculty confirmed that these courses have the highest allocation of laboratory hours among first-year subjects, providing sufficient variability in our independent variable. While findings may not generalize to all AMT courses, these foundational subjects provide a strong starting point for understanding the laboratory-performance relationship.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer provides clear, justified selection criteria rather than arbitrary choice. By mentioning regulatory requirements, domain representation, standardized assessments, and faculty consultation, it demonstrates that course selection was deliberate and methodologically sound.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q7</span>
+                        <span class="qa-question">How will your study's findings align with or contribute to the PhilSCA InET R&D Agenda 2021-2025 that you mentioned?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist wants to verify that you understand the institutional research agenda and can articulate specific connections. A vague answer might suggest you mentioned the agenda merely to add credibility without genuine alignment.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">The PhilSCA InET R&D Agenda 2021-2025 specifically identifies Aviation Program Enhancement as a priority research area. My study directly contributes to this agenda in several ways. First, by providing empirical data on the relationship between laboratory hours and practical performance, the study offers evidence that can inform curriculum review and enhancement decisions. Second, the findings can guide resource allocation by identifying whether current laboratory hour allocations are adequate or need adjustment. Third, if a significant positive relationship is established, the study provides justification for investing in laboratory facilities and instructor development. Fourth, the recommendations generated will be actionable inputs for program improvement initiatives. The study essentially provides baseline data that the institution can use for evidence-based decision-making in enhancing the AMT program quality, directly supporting the R&D agenda's goal of program enhancement.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer demonstrates clear understanding of the institutional research agenda and articulates specific, practical ways the study contributes. By mentioning curriculum review, resource allocation, and evidence-based decision-making, it shows the practical utility of the research beyond academic exercise.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q8</span>
+                        <span class="qa-question">What is your target sample size and how did you determine it? Is it sufficient for your statistical analysis?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist is checking whether you understand sample size determination and statistical power. An arbitrary sample size without justification suggests weak research design. They may also question whether a small sample can detect meaningful correlations.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">The study will employ total population sampling, including all first-year BSAMT students enrolled in both Aircraft Materials Construction and Repair, and Aircraft Powerplant 2 at the Fernando Air Base Campus during the academic year. Based on enrollment records, this comprises approximately [X number] students. This approach was chosen because the population is relatively small and accessible, making probability sampling unnecessary. For correlation analysis, G*Power software was consulted to determine minimum sample requirements. With an expected medium effect size (r = 0.3), alpha of 0.05, and power of 0.80, a minimum of 84 participants is needed to detect a significant correlation. If our total population meets or exceeds this threshold, we have adequate statistical power. If enrollment is below this number, we will acknowledge reduced power as a limitation and interpret results cautiously, focusing on effect sizes rather than solely on statistical significance.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer demonstrates knowledge of sampling strategies and statistical power analysis. Mentioning G*Power calculations shows scientific rigor, while acknowledging potential limitations and alternative interpretation strategies (effect sizes) shows methodological sophistication.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q9</span>
+                        <span class="qa-question">What ethical considerations are involved in your study, and how will you address them?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist wants to ensure you've considered research ethics beyond just getting IRB approval. Issues like student privacy, potential coercion (since they're your institution's students), data security, and fair treatment must be addressed.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">Several ethical considerations have been identified and will be addressed. First, informed consent will be obtained from all participants, clearly explaining the study's purpose, procedures, risks, and their right to withdraw without penalty. Second, to address potential coercion since participants are students of the same institution, consent collection will be conducted by a neutral party not involved in their academic evaluation, and participation will have no bearing on their grades. Third, confidentiality will be maintained by assigning codes to participants and storing data in password-protected files accessible only to researchers. Fourth, data will be reported in aggregate form to prevent identification of individual students. Fifth, the study will undergo ethics review and secure clearance from the institutional research ethics committee before data collection. Finally, results will be presented objectively without bias toward any predetermined outcome, and students will be offered access to the final findings as a form of reciprocity.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This comprehensive answer addresses multiple ethical dimensions: informed consent, voluntary participation, confidentiality, data protection, institutional review, and researcher integrity. The specific mention of using a neutral party for consent collection shows awareness of the power dynamics in educational research.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-card">
+                    <div class="qa-header" onclick="toggleQA(this)">
+                        <span class="qa-number">Q10</span>
+                        <span class="qa-question">What if your study finds no significant relationship between laboratory hours and practical exam scores? How will you interpret and present such findings?</span>
+                        <span class="icon">&#9660;</span>
+                    </div>
+                    <div class="qa-body">
+                        <div class="qa-section">
+                            <div class="qa-label label-loophole">&#9888; Potential Loophole</div>
+                            <div class="qa-text loophole-box">The panelist is testing your scientific integrity and understanding that null results are also valid findings. They want to see if you're prepared for results that contradict your hypothesis and whether you can objectively interpret unexpected findings.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-answer">&#10004; Best Answer</div>
+                            <div class="qa-text answer-box">A non-significant finding would be equally valuable and publishable. If no significant relationship is found, several interpretations would be explored. First, it may indicate that laboratory hours alone, without considering quality factors like instruction effectiveness and equipment adequacy, are insufficient predictors of performance. This would suggest that future research should examine qualitative aspects of laboratory training. Second, it might indicate that other factors such as theoretical knowledge, prior experience, or student aptitude are stronger predictors, warranting a more comprehensive model of practical skill development. Third, it could suggest that students are reaching a plateau where additional hours yield diminishing returns, informing optimal time allocation. Fourth, it may reveal that the standardized laboratory hours across students provide insufficient variability to detect relationships. Regardless of outcome, the findings will be reported honestly and completely, as null results prevent wasted resources on ineffective interventions and redirect attention to more influential factors. This aligns with the principles of scientific integrity and evidence-based practice.</div>
+                        </div>
+                        <div class="qa-section">
+                            <div class="qa-label label-explanation">&#9432; Explanation</div>
+                            <div class="qa-text explanation-box">This answer demonstrates scientific maturity by treating null results as meaningful findings rather than failures. By providing multiple possible interpretations and emphasizing honest reporting, it shows commitment to research integrity. The mention of practical implications (preventing wasted resources) shows understanding of research's real-world applications.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Thesis Defense Reviewer | BSAMT Laboratory Hours Study</p>
+        <p>National Aviation Academy of the Philippines - Fernando Air Base Campus</p>
+    </footer>
+
+    <script>
+        // Toggle section visibility
+        function toggleSection(header) {
+            header.classList.toggle('active');
+            const content = header.nextElementSibling;
+            content.classList.toggle('show');
+        }
+
+        // Toggle Q&A card
+        function toggleQA(header) {
+            header.classList.toggle('active');
+            const body = header.nextElementSibling;
+            body.classList.toggle('show');
+
+            // Update icon
+            const icon = header.querySelector('.icon');
+            if (body.classList.contains('show')) {
+                icon.innerHTML = '&#9650;';
+            } else {
+                icon.innerHTML = '&#9660;';
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.innerHTML = '&#9790;'; // Moon
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.innerHTML = '&#9788;'; // Sun
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-icon').innerHTML = '&#9788;';
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                // Ensure section is expanded
+                const content = targetSection.querySelector('.section-content');
+                const header = targetSection.querySelector('.section-header');
+                if (!content.classList.contains('show')) {
+                    content.classList.add('show');
+                    header.classList.add('active');
+                }
+
+                // Scroll to section
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
